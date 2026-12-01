@@ -2,132 +2,78 @@
 #include <string.h>
 #include "interface.h"
 
+
 void initialiser_grille(char grille[TAILLE][TAILLE])
 {
-    int ligne;
-    int colonne;
-
-    for (ligne = 0; ligne < TAILLE; ligne++)
-        {
-        for (colonne = 0; colonne < TAILLE; colonne++)
-         {
-            grille[ligne][colonne] = VIDE;
-         }
-        }
+    int i;
+    for (i = 0; i < TAILLE * TAILLE; i++)
+        grille[i / TAILLE][i % TAILLE] = VIDE;
 }
 
 void afficher_grille(char grille[TAILLE][TAILLE])
 {
-    int ligne;
-    int colonne;
-
+    int ligne, colonne;
     for (ligne = 0; ligne < TAILLE; ligne++)
         {
-        for (colonne = 0; colonne < TAILLE; colonne++)
-            {
-            if (grille[ligne][colonne] == VIDE) {
-                printf("%d", ligne * TAILLE + colonne + 1);
-            }
-            else
-            {
-                printf("%c", grille[ligne][colonne]);
-            }
-
-            if (colonne < TAILLE - 1)
-                {
-                    printf(" | ");
-                }
-            }
-
-        printf("\n");
-
-        if (ligne < TAILLE - 1)
+        for (colonne = 0; colonne < TAILLE; colonne++) 
         {
-            printf("--+---+--\n");
+            char c = grille[ligne][colonne];
+            char affiche = c == VIDE ? '1' + ligne * TAILLE + colonne : c;
+            const char *couleur = c == VIDE ? COULEUR_JAUNE : c == JOUEUR_X ? COULEUR_BLEU : COULEUR_ROUGE;
+            printf(" %s%c%s ", couleur, affiche, COULEUR_RESET);
+            if (colonne < TAILLE - 1) printf("|");
         }
-        }
+        printf("\n");
+        if (ligne < TAILLE - 1) printf("---+---+---\n");
+    }
 }
 
 int case_libre(char grille[TAILLE][TAILLE], int numero)
 {
-    int ligne;
-    int colonne;
-
-    if (numero < 1 || numero > TAILLE * TAILLE)
-    {
-        return 0;
-    }
-
-    ligne = (numero - 1) / TAILLE;
-    colonne = (numero - 1) % TAILLE;
-
-    return grille[ligne][colonne] == VIDE;
+    int i;
+    if (numero < 1 || numero > TAILLE * TAILLE) return 0;
+    i = numero - 1;
+    return grille[i / TAILLE][i % TAILLE] == VIDE;
 }
 
-void jouer_coup(char grille[TAILLE][TAILLE], int numero, char joueur)
 {
-    int ligne;
-    int colonne;
-
-    if (joueur != JOUEUR_X && joueur != JOUEUR_O)
-    {
-        return;
-    }
-
-    if (!case_libre(grille, numero))
-    {
-        return;
-    }
-
-    ligne = (numero - 1) / TAILLE;
-    colonne = (numero - 1) % TAILLE;
-
-    grille[ligne][colonne] = joueur;
+    int i;
+    if ((joueur != JOUEUR_X && joueur != JOUEUR_O) || !case_libre(grille, numero)) return;
+    i = numero - 1;
+    grille[i / TAILLE][i % TAILLE] = joueur;
 }
 
 int saisir_coup(char grille[TAILLE][TAILLE])
 {
-    char saisie[100];
-    char caractere_en_trop;
-    int numero;
-    int longueur;
-
-    while (1) {
+    char ligne[128], extra;
+    int numero, n;
+    while (1) 
+    {
         printf("Votre coup (1-9) : ");
-
-        if (fgets(saisie, sizeof(saisie), stdin) == NULL)
+        if (fgets(ligne, sizeof(ligne), stdin) == NULL) return 0;
+        n = (int)strlen(ligne);
+        if (n > 0 && ligne[n - 1] != '\n' && !feof(stdin))
         {
-            return 0;
-        }
-
-      
-        longueur = (int)strlen(saisie);
-        if (longueur > 0 && saisie[longueur - 1] != '\n') {
-            int caractere;
-
-            while ((caractere = getchar()) != '\n' && caractere != EOF) {
-               
-            }
-
-            printf("Saisie trop longue. Entrez un nombre de 1 a 9.\n");
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+            printf(COULEUR_ROUGE "Saisie trop longue. Reessayez.\n" COULEUR_RESET);
             continue;
         }
-
-        if (sscanf(saisie, " %d %c", &numero, &caractere_en_trop) != 1) {
-            printf("Saisie invalide. Entrez un chiffre de 1 a 9.\n");
+        if (sscanf(ligne, " %d %c", &numero, &extra) != 1)
+        {
+            printf(COULEUR_ROUGE "Saisie invalide : entrez un seul nombre.\n" COULEUR_RESET);
             continue;
         }
-
-        if (numero < 1 || numero > TAILLE * TAILLE) {
-            printf("Le numero doit etre compris entre 1 et 9.\n");
+        if (numero < 1 || numero > TAILLE * TAILLE)
+        {
+            printf(COULEUR_ROUGE "Le numero doit etre compris entre 1 et 9.\n" COULEUR_RESET);
             continue;
         }
-
-        if (!case_libre(grille, numero)) {
-            printf("Cette case est deja occupee.\n");
+        if (!case_libre(grille, numero))
+        {
+            printf(COULEUR_ROUGE "Cette case est deja occupee.\n" COULEUR_RESET);
             continue;
         }
-
         return numero;
     }
 }
