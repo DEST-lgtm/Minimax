@@ -3,7 +3,18 @@
 #include <string.h>
 #include "menu.h"
 
-static int lire_entier_intervalle(const char *invite, int min, int max)
+static void afficher_options_menu(void)
+{
+    printf("\n======= MORPION MINIMAX =======\n");
+    printf("1. Jouer contre l'ordinateur\n");
+    printf("2. Jouer a deux\n");
+    printf("3. Voir les regles\n");
+    printf("4. Quitter\n");
+}
+
+/* Vérifie la saisie et recommence tant que le choix reste hors de l’intervalle autorisé. */
+static int lire_entier_intervalle(const char *invite, int min, int max,
+                                  int afficher_menu_complet)
 {
     char tampon[128];
     int valeur = 0;
@@ -11,11 +22,25 @@ static int lire_entier_intervalle(const char *invite, int min, int max)
 
     while (1)
     {
+        if (afficher_menu_complet)
+        {
+            afficher_options_menu();
+        }
+
         printf("%s", invite);
         if (fgets(tampon, sizeof(tampon), stdin) == NULL)
         {
-            continue;
+            if (feof(stdin))
+            {
+                printf("\nFin des entrees. Fermeture du programme.\n");
+                exit(EXIT_SUCCESS);
+            }
+
+            perror("Erreur lors de la lecture");
+            exit(EXIT_FAILURE);
         }
+
+        /* Si la ligne depasse le tampon, on vide le reste de la saisie. */
         if (strchr(tampon, '\n') == NULL)
         {
             int c;
@@ -23,38 +48,41 @@ static int lire_entier_intervalle(const char *invite, int min, int max)
             {
             }
         }
-        if (sscanf(tampon, " %d %c", &valeur, &reste) == 1 && valeur >= min && valeur <= max)
+
+        if (sscanf(tampon, " %d %c", &valeur, &reste) == 1 &&
+            valeur >= min && valeur <= max)
         {
             return valeur;
         }
-        printf("Saisie invalide. Veuillez entrer un choix entre %d et %d.\n", min, max);
+
+        printf("Saisie invalide. Veuillez entrer un choix entre %d et %d.\n",
+               min, max);
     }
 }
 
 int afficher_menu(void)
 {
-    printf("\n======= MORPION MINIMAX =======\n");
-    printf("1. Jouer contre l'ordinateur\n");
-    printf("2. Jouer a deux\n");
-    printf("3. Voir les regles\n");
-    printf("4. Quitter\n");
-    return lire_entier_intervalle("Votre choix : ", 1, 4);
+    return lire_entier_intervalle("Votre choix : ", 1, 4, 1);
 }
 
 int choisir_niveau(void)
 {
-    return lire_entier_intervalle("Niveau (1 = facile, 2 = expert) : ", 1, 2);
+    return lire_entier_intervalle("Niveau (1 = facile, 2 = expert) : ", 1, 2, 0);
 }
 
 int choisir_premier_joueur(void)
 {
-    int choix = lire_entier_intervalle("Qui commence ? (1 = vous, 2 = ordinateur, 3 = hasard) : ", 1, 3);
+    int choix = lire_entier_intervalle(
+        "Qui commence ? (1 = vous, 2 = ordinateur, 3 = hasard) : ", 1, 3, 0);
+
     if (choix == 3)
     {
         int tire = (rand() % 2) + 1;
-        printf("Tirage au sort : %s commence.\n", (tire == 1) ? "vous" : "l'ordinateur");
+        printf("Tirage au sort : %s commence.\n",
+               (tire == 1) ? "vous" : "l'ordinateur");
         return tire;
     }
+
     return choix;
 }
 
