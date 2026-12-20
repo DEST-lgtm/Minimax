@@ -1,5 +1,3 @@
-[plan_tests.md](https://github.com/user-attachments/files/36580201/plan_tests.md)
-
 # Plan de tests – Morpion Minimax
 
 Ce document décrit **ce qui est prévu** : les tests de la section 12 du cahier des charges, avec le programme qui les
@@ -29,9 +27,9 @@ Les tests sont dans `tests/` :
 | `couverture_plan.sh` | vérifie que chaque test du plan a été exécuté et réussi |
 | `test_parcours.sh` | lance le vrai programme avec des saisies simulées (T05, T27, T30 à T33, T40 à T42, robustesse, exigences EF) |
 | `test_util.h` | petit outil commun aux tests (affichage OK / ÉCHEC, saisie simulée) |
+| `Makefile` | compile et enchaîne les tests |
 
 Les symboles du jeu sont affichés en couleur (codes ANSI) : `test_parcours.sh` retire ces codes avant de comparer le texte.
-| `Makefile` | compile et enchaîne les tests |
 
 Chaque ligne de résultat des tests commence par l'identifiant du cahier (ex. « T22 IA (O) cree la double menace en 9 »).
 
