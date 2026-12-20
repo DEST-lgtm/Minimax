@@ -2,12 +2,6 @@
 #include <string.h>
 #include "interface.h"
 
-/* Codes couleur ANSI pour afficher les symboles dans le terminal. */
-#define COULEUR_JAUNE "\x1b[33m"
-#define COULEUR_BLEU  "\x1b[34m"
-#define COULEUR_ROUGE "\x1b[31m"
-#define COULEUR_RESET "\x1b[0m"
-
 /*
  * Fonction : initialiser_grille
  * Role : initialise les neuf cases avec la valeur VIDE.
@@ -26,20 +20,33 @@ void initialiser_grille(char grille[TAILLE][TAILLE])
     }
 }
 
-/* Affiche un symbole avec la couleur correspondant au joueur. */
+/*
+ * Fonction : afficher_case
+ * Role : affiche un symbole ou un numero de case avec la couleur du joueur
+ * Parametres :
+ *   symbole : contenu de la case (VIDE, JOUEUR_X ou JOUEUR_O)
+ *   numero : numero de la case (1 a 9), affiche si la case est libre
+ * Retour : aucun
+ */
 static void afficher_case(char symbole, int numero)
 {
     if (symbole == VIDE)
-        printf(COULEUR_JAUNE "%d" COULEUR_RESET, numero);
+        printf("%d", numero);
     else if (symbole == JOUEUR_X)
-        printf(COULEUR_BLEU "%c" COULEUR_RESET, symbole);
-    else if (symbole == JOUEUR_O)
         printf(COULEUR_ROUGE "%c" COULEUR_RESET, symbole);
+    else if (symbole == JOUEUR_O)
+        printf(COULEUR_BLEU "%c" COULEUR_RESET, symbole);
     else
         printf("%c", symbole);
 }
 
-/* Affiche la grille et les numéros des cases encore libres. */
+/*
+ * Fonction : afficher_grille
+ * Role : affiche la grille ; les cases libres montrent leur numero
+ * Parametres :
+ *   grille : la grille de jeu
+ * Retour : aucun
+ */
 void afficher_grille(char grille[TAILLE][TAILLE])
 {
     int ligne;
@@ -50,11 +57,11 @@ void afficher_grille(char grille[TAILLE][TAILLE])
             int numero = ligne * TAILLE + colonne + 1;
             afficher_case(grille[ligne][colonne], numero);
             if (colonne < TAILLE - 1)
-                printf(" | ");
+                printf(COULEUR_JAUNE " | " COULEUR_RESET);
         }
         printf("\n");
         if (ligne < TAILLE - 1)
-            printf("--+---+--\n");
+            printf(COULEUR_JAUNE "--+---+--" COULEUR_RESET "\n");
     }
 }
 
@@ -104,7 +111,12 @@ void jouer_coup(char grille[TAILLE][TAILLE], int numero, char joueur)
     grille[ligne][colonne] = joueur;
 }
 
-/* Vide le reste d'une ligne trop longue pour eviter une fausse saisie suivante. */
+/*
+ * Fonction : vider_reste_ligne
+ * Role : lit et ignore la fin d'une ligne trop longue pour eviter une fausse saisie suivante
+ * Parametres : aucun
+ * Retour : aucun
+ */
 static void vider_reste_ligne(void)
 {
     int caractere;
@@ -114,7 +126,13 @@ static void vider_reste_ligne(void)
     }
 }
 
-/* Indique si la ligne tient dans le tampon et se termine correctement. */
+/*
+ * Fonction : ligne_complete
+ * Role : indique si la ligne lue tient dans le tampon et se termine par un retour a la ligne
+ * Parametres :
+ *   saisie : la ligne lue avec fgets
+ * Retour : 1 si la ligne est complete, 0 sinon (le reste de la ligne est alors vide)
+ */
 static int ligne_complete(const char *saisie)
 {
     size_t longueur = strlen(saisie);
@@ -126,7 +144,14 @@ static int ligne_complete(const char *saisie)
     return 0;
 }
 
-/* Convertit une ligne en entier strict, sans accepter de texte supplementaire. */
+/*
+ * Fonction : convertir_coup
+ * Role : convertit une ligne en entier, sans accepter de texte supplementaire
+ * Parametres :
+ *   saisie : la ligne lue
+ *   numero : adresse ou ranger l'entier lu
+ * Retour : 1 si la conversion a reussi, 0 sinon
+ */
 static int convertir_coup(const char *saisie, int *numero)
 {
     char caractere_en_trop;

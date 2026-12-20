@@ -18,7 +18,14 @@ static void afficher_options_menu(void)
     printf("4. Quitter\n");
 }
 
-/* Lit une ligne et gere proprement la fin des entrees. */
+/*
+ * Fonction : lire_ligne
+ * Role : lit une ligne au clavier et gere la fin des entrees
+ * Parametres :
+ *   tampon : tableau ou ranger la ligne
+ *   capacite : taille du tableau
+ * Retour : aucun (le programme se ferme si les entrees sont terminees)
+ */
 static void lire_ligne(char *tampon, size_t capacite)
 {
     if (fgets(tampon, capacite, stdin) == NULL) {
@@ -38,7 +45,15 @@ static void lire_ligne(char *tampon, size_t capacite)
     }
 }
 
-/* Convertit strictement une ligne en entier compris entre min et max. */
+/*
+ * Fonction : entier_valide
+ * Role : convertit strictement une ligne en entier compris entre min et max
+ * Parametres :
+ *   tampon : la ligne lue
+ *   min, max : bornes autorisees
+ *   valeur : adresse ou ranger l'entier lu
+ * Retour : 1 si la saisie est un entier autorise, 0 sinon
+ */
 static int entier_valide(const char *tampon, int min, int max, int *valeur)
 {
     char reste;
@@ -47,7 +62,15 @@ static int entier_valide(const char *tampon, int min, int max, int *valeur)
            *valeur >= min && *valeur <= max;
 }
 
-/* Redemande une saisie jusqu'a obtenir un entier autorise. */
+/*
+ * Fonction : lire_entier_intervalle
+ * Role : redemande une saisie jusqu'a obtenir un entier autorise
+ * Parametres :
+ *   invite : message affiche avant la saisie
+ *   min, max : bornes autorisees
+ *   afficher_menu_complet : 1 pour reafficher le menu a chaque essai
+ * Retour : l'entier valide saisi
+ */
 static int lire_entier_intervalle(const char *invite, int min, int max,
                                   int afficher_menu_complet)
 {
@@ -151,9 +174,9 @@ void afficher_regles(void)
     printf("Le premier qui aligne 3 symboles identiques (ligne, colonne ou diagonale) gagne.\n");
     printf("Si les 9 cases sont remplies sans vainqueur, il y a match nul.\n\n");
     printf("Numerotation des cases :\n");
-    printf(" 1 | 2 | 3\n");
-    printf("---+---+---\n");
-    printf(" 4 | 5 | 6\n");
-    printf("---+---+---\n");
-    printf(" 7 | 8 | 9\n\n");
+    printf("1 | 2 | 3\n");
+    printf("--+---+--\n");
+    printf("4 | 5 | 6\n");
+    printf("--+---+--\n");
+    printf("7 | 8 | 9\n\n");
 }

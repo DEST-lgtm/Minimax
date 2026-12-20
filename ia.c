@@ -32,7 +32,16 @@ static int evaluer_coup(char grille[TAILLE][TAILLE], int ligne, int colonne,
     return note;
 }
 
-/* Explore les cases libres et retourne la meilleure note pour MAX ou MIN. */
+/*
+ * Fonction : explorer_coups
+ * Role : essaie chaque case libre et garde la meilleure note (maximum pour l'ordinateur, minimum pour l'humain)
+ * Parametres :
+ *   grille : la grille de jeu
+ *   profondeur : profondeur de la position actuelle
+ *   est_max : 1 si c'est a l'ordinateur de jouer, 0 sinon
+ *   ia, humain : les symboles des deux joueurs
+ * Retour : la meilleure note trouvee
+ */
 static int explorer_coups(char grille[TAILLE][TAILLE], int profondeur,
                            int est_max, char ia, char humain)
 {
@@ -104,10 +113,8 @@ int meilleur_coup(char grille[TAILLE][TAILLE], char ia, char humain)
         {
             if (grille[i][j] == VIDE)
             {
-                /* L'ordinateur joue ici, puis c'est a l'humain de repondre (profondeur 0). */
-                grille[i][j] = ia;
-                score = minimax(grille, 0, 0, ia, humain);
-                grille[i][j] = VIDE;
+                /* Racine = profondeur -1 : la reponse de l'humain est a la profondeur 0. */
+                score = evaluer_coup(grille, i, j, -1, 1, ia, humain);
 
                 if (premier || score > meilleur_score)
                 {

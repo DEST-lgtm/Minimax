@@ -23,8 +23,8 @@ Les cases de la grille sont numérotées de 1 à 9, et pour jouer il suffit de t
  7 | 8 | 9
 ```
 
-Quand une case est prise, le numéro est remplacé par X ou O. Dans le terminal, les cases libres sont en jaune, les X en bleu et les O en rouge
-(codes couleur ANSI). Si on tape n'importe quoi (une lettre, un nombre hors de 1 à 9,
+Quand une case est prise, le numéro est remplacé par X ou O. Dans le terminal, les X sont en rouge, les O en bleu et les séparateurs de la grille en jaune
+(codes couleur ANSI). Les numéros des cases libres restent dans la couleur normale du terminal. Si on tape n'importe quoi (une lettre, un nombre hors de 1 à 9,
 une case déjà occupée, une ligne très longue), le programme le refuse avec un message et redemande, il ne plante pas.
 À la fin de chaque partie, le résultat est annoncé, le score est affiché, puis le programme propose de **rejouer**
 (mêmes réglages) ou de **revenir au menu**.
@@ -65,7 +65,7 @@ qu'il fait le pire choix pour l'ordinateur, donc la plus petite note (c'est le �
 
 Deux détails qui comptent : les cases sont testées de 1 à 9 et, si deux coups ont la même note, **on garde le premier trouvé**,
 donc l'ordinateur joue toujours la même chose dans la même position. Et il n'y a pas d'élagage alpha-bêta : on explore tout l'arbre,
-soit 549 945 positions pour le premier coup sur une grille vide (environ 30 ms sur notre machine de test).
+soit 549 945 positions pour le premier coup sur une grille vide. Le temps mesuré varie selon la machine : environ 55 ms lors de la dernière suite Linux et 143 ms lors du test Windows.
 L'exemple détaillé avec le schéma de l'arbre est dans `docs/arbre_decision.md`.
 
 Au morpion, deux joueurs parfaits font toujours match nul. Si l'humain joue parfaitement, c'est nul ; s'il se trompe, l'ordinateur en profite.
@@ -91,10 +91,8 @@ gcc -Wall -Wextra -std=c99 -o morpion main.c interface.c regles.c ia.c menu.c pa
 ```
 
 On compile avec `-Wall -Wextra -std=c99` et il n'y a aucun avertissement.
-Sous Windows, on a prévu un fonctionnement avec MinGW ou Code::Blocks, mais **on ne l'a testé que sous Linux** (Ubuntu, gcc 13).
-`make clean` utilise `rm` et `make test` utilise `bash`, donc sous Windows il faut MSYS2 ou Git Bash pour ces deux commandes.
-Les couleurs utilisent des codes ANSI : elles s'affichent dans Windows Terminal et dans un terminal Linux, mais l'ancienne console
-de Windows peut afficher des caractères parasites à leur place (non vérifié).
+Sous Windows, le projet a été compilé et testé avec GCC via MSYS2 UCRT64, dans PowerShell intégré à VS Code. `make`, `make clean`, `make test` et le lancement de `morpion.exe` ont été vérifiés dans cet environnement. Pour `make clean` et `make test`, MSYS2 fournit les commandes Unix nécessaires (`rm`, `bash` et `timeout`).
+Les couleurs ANSI sont activées dans le code et sont prévues pour les terminaux modernes, notamment le terminal intégré de VS Code et Windows Terminal. Leur rendu exact peut dépendre du terminal utilisé.
 
 ## Organisation des fichiers
 
@@ -142,7 +140,7 @@ dans `tests/rapport_tests.md`.
 - « Rejouer » relance une partie avec les mêmes réglages (même niveau, même premier joueur), même si on avait choisi le hasard.
 - Le nombre de positions explorées s'affiche sans séparateur (« 55504 » et non « 55 504 »).
 - Si les entrées se terminent pendant une partie contre l’ordinateur (Ctrl+D), la partie est interrompue proprement.
-- Pas encore testé sous Windows.
+- La validation Windows a été effectuée avec MSYS2 UCRT64 et le terminal intégré de VS Code ; d’autres environnements Windows n’ont pas été testés.
 
 ## L'équipe
 

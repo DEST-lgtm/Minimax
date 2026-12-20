@@ -1,6 +1,14 @@
 #include "regles.h"
 
-/* Verifie si une ligne ou une colonne contient uniquement le symbole demande. */
+/*
+ * Fonction : ligne_ou_colonne_gagnante
+ * Role : verifie si la ligne et la colonne d'indice donne sont remplies par le joueur
+ * Parametres :
+ *   grille : la grille de jeu
+ *   joueur : le symbole teste
+ *   indice : numero de ligne et de colonne a tester (0 a 2)
+ * Retour : 1 si la ligne ou la colonne est gagnante, 0 sinon
+ */
 static int ligne_ou_colonne_gagnante(char grille[TAILLE][TAILLE],
                                      char joueur, int indice)
 {
@@ -17,7 +25,14 @@ static int ligne_ou_colonne_gagnante(char grille[TAILLE][TAILLE],
     return ligne_complete || colonne_complete;
 }
 
-/* Verifie les deux diagonales de la grille. */
+/*
+ * Fonction : diagonale_gagnante
+ * Role : verifie les deux diagonales de la grille
+ * Parametres :
+ *   grille : la grille de jeu
+ *   joueur : le symbole teste
+ * Retour : 1 si une diagonale est gagnante, 0 sinon
+ */
 static int diagonale_gagnante(char grille[TAILLE][TAILLE], char joueur)
 {
     int position;
@@ -33,7 +48,14 @@ static int diagonale_gagnante(char grille[TAILLE][TAILLE], char joueur)
     return diagonale || anti_diagonale;
 }
 
-/* Determine si le joueur a aligne trois symboles. */
+/*
+ * Fonction : a_gagne
+ * Role : determine si le joueur a aligne trois symboles
+ * Parametres :
+ *   grille : la grille de jeu
+ *   joueur : le symbole teste (JOUEUR_X ou JOUEUR_O)
+ * Retour : 1 si le joueur a gagne, 0 sinon
+ */
 int a_gagne(char grille[TAILLE][TAILLE], char joueur)
 {
     int indice;
