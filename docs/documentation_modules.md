@@ -1,4 +1,3 @@
-[Uploading documentation_modules.md…]()
 # Documentation des modules (livrable L8)
 
 Cinq lignes d'explication par module, d'après le code. Chaque auteur doit pouvoir expliquer son module
@@ -19,7 +18,7 @@ Cinq lignes d'explication par module, d'après le code. Chaque auteur doit pouvo
 5. Il ne contient aucune logique de jeu : tout est dans les autres modules.
 
 ## interface.c / interface.h (Destil AGUEDJO)
-1. `afficher_grille()` montre la grille : numéro de case en jaune si libre, X en bleu, O en rouge (codes couleur ANSI).
+1. `afficher_grille()` montre la grille : numéro de case dans la couleur normale du terminal, X en rouge, O en bleu et séparateurs de la grille en jaune (codes ANSI).
 2. `initialiser_grille()` met les 9 cases à `VIDE` ; `case_libre()` et `jouer_coup()` vérifient et placent un coup.
 3. `saisir_coup()` lit une ligne avec `fgets`, la convertit avec `sscanf` et redemande tant que la saisie n'est pas un numéro de 1 à 9 libre.
 4. Des fonctions auxiliaires vérifient la longueur de la ligne et sa conversion avant d’accepter le coup ; les lettres, nombres hors limites et cases occupées sont refusés.
@@ -61,6 +60,4 @@ Cinq lignes d'explication par module, d'après le code. Chaque auteur doit pouvo
 5. Les options `-MMD -MP` font recompiler un `.c` quand un `.h` change.
 
 ## Rappel : commentaire d'en-tête des fonctions
-La convention 7.5 du cahier (modèle de l'annexe B : Fonction, Rôle, Paramètres, Retour) est appliquée dans
-`ia.c`, `regles.c`, `menu.c`, `main.c` et pour les fonctions ajoutées de `partie.c`. Elle reste à compléter dans
-`interface.c` et dans `partie_contre_ia()` (fichiers repris tels que fournis par l'équipe).
+Les fonctions des modules `interface.c` et `partie.c` comportent également un commentaire d’en-tête indiquant leur nom, leur rôle, leurs paramètres et leur valeur de retour, conformément au modèle de l’annexe B du cahier des charges.
