@@ -4,7 +4,7 @@
 # moins une ligne [OK] portant cet identifiant et aucune ligne [ECHEC].
 #
 # Utilisation : bash couverture_plan.sh resultats.tmp
-# T23 est une validation humaine, déclarée par l’équipe et consignée dans tests/rapport_tests.md.
+# T23 est un test manuel (20 parties jouées), dont le journal est dans tests/rapport_tests.md.
 
 cd "$(dirname "$0")" || exit 1
 JOURNAL="${1:-resultats.tmp}"
@@ -20,7 +20,7 @@ manquants=0
 couverts=0
 for id in $(grep -oE '^\| T[0-9]{2}' plan_tests.md | tr -d '| '); do
     if [ "$id" = "T23" ] && grep -q "T23.*validation humaine" rapport_tests.md; then
-        echo "  [COUVERT]   T23 : validation humaine des 20 parties déclarée dans rapport_tests.md"
+        echo "  [COUVERT]   T23 : validation humaine, journal des 20 parties dans rapport_tests.md"
         couverts=$((couverts + 1))
         continue
     fi

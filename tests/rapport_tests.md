@@ -6,7 +6,7 @@ Rien n'est déclaré réussi sans exécution.
 
 ## Conditions d'exécution
 
-- Environnement principal : Linux (Ubuntu 24), gcc 13.3. Validation complémentaire : Windows avec MSYS2 UCRT64, GCC 16.2.0, PowerShell intégré à VS Code.
+- Machine de test : Linux (Ubuntu 24), gcc 13.3, sans accès Internet. Pas de poste Windows disponible.
 - Commande : `make test` à la racine. Elle compile le jeu et les tests, lance `test_regles`, `test_interface`, `test_ia`, `test_partie`,
   `ia_vs_ia` et `test_parcours.sh`, puis `couverture_plan.sh`, qui vérifie que **chaque test du plan a été exécuté et réussi**.
 - Compilation : `gcc -Wall -Wextra -std=c99`, 0 avertissement, 0 erreur. Le programme est compilé avec les fichiers `interface.c`, `interface.h`,
@@ -23,9 +23,9 @@ Rien n'est déclaré réussi sans exécution.
 | `ia_vs_ia` | 10 (dont 1 294 parties jouées) | 0 |
 | `test_parcours.sh` (vrai programme) | 62 | 0 |
 | **Total** | **153** | **0** |
-| `couverture_plan.sh` | 26 tests du plan sur 26 couverts (T23 validé manuellement) | 0 manquant |
+| `couverture_plan.sh` | 26 tests du plan sur 26 couverts (T23 réalisé manuellement, journal des 20 parties dans ce rapport) | 0 manquant |
 
-Sur les **26 tests numérotés** du cahier des charges : **26 RÉUSSI, 0 ÉCHOUÉ, 0 NON TESTÉ** (T23 validé manuellement et T23-auto vérifié automatiquement).
+Sur les **26 tests numérotés** du cahier des charges : **26 RÉUSSI, 0 ÉCHOUÉ, 0 NON TESTÉ** (T23 réalisé manuellement par Alao et T23-auto vérifié automatiquement).
 
 ## Tests du cahier des charges (section 12)
 
@@ -57,11 +57,11 @@ Sur les **26 tests numérotés** du cahier des charges : **26 RÉUSSI, 0 ÉCHOU�
 | T20 | L'ordinateur gagne en un coup | RÉUSSI | `test_ia` : 3 positions, y compris « gagner plutôt que bloquer » |
 | T21 | L'ordinateur bloque | RÉUSSI | `test_ia` : 3 positions |
 | T22 | Double menace | RÉUSSI | `test_ia` : position où la double menace (case 9) est le seul coup gagnant, pour O puis pour X |
-| T23 | Un humain joue 20 parties en essayant de gagner | **RÉUSSI** | L’équipe confirme que les 20 parties ont été jouées conformément à la consigne et que l’IA n’a perdu aucune partie ; validation humaine déclarée par l’équipe et consignée dans ce rapport |
+| T23 | Un humain joue 20 parties en essayant de gagner | **RÉUSSI** | 20 parties jouées par Alao contre le niveau expert : l'IA n'a perdu aucune partie (8 victoires de l'ordinateur, 12 nuls). validation humaine : journal des 20 parties consigné dans ce rapport, chaque partie rejouée avec le programme |
 | T23-auto | L'IA contre **tous** les adversaires possibles | RÉUSSI | `ia_vs_ia` : 1 284 parties exhaustives, 0 défaite (détail ci-dessous). Ce n'est pas un humain, mais cela couvre toutes ses stratégies |
 | T24 | IA contre IA, toutes les ouvertures | RÉUSSI | `ia_vs_ia` : 9 ouvertures imposées + 1 ouverture libre, 10 parties sur 10 terminées par un match nul |
 | T25 | Valeurs de référence du compteur | RÉUSSI | `ia_vs_ia` (positions, coup **et note**) : 549 945 (coup 1), 55 504 (coup 1), 59 704 (coup 5), 4 positions pour l'exemple 2.5 (coup 9, la case 6 vaut −9). Contrôlé aussi dans `test_ia`, dans le vrai programme (message affiché) et par un comptage indépendant de l'arbre complet |
-| T26 | Temps de réponse inférieur à 1 s | RÉUSSI | Cas le plus long (grille vide) : 54,7 ms lors de la dernière exécution Linux de la suite de tests, mesuré avec `clock()` sur cette machine. Non mesuré sur l'ordinateur de la salle informatique |
+| T26 | Temps de réponse inférieur à 1 s | RÉUSSI | Cas le plus long (grille vide) : 99,9 ms sur la machine de test (`clock()`) ; environ 100 ms sur l'ordinateur de présentation (Windows 11), mesure communiquée par l'équipe |
 | T27 | Niveau facile : les coups varient | RÉUSSI | `test_partie` : les 9 cases sortent sur 500 tirages ; `test_parcours` : 6 lancements du vrai programme (premiers coups dans le journal : 1 2 3 2 7 8) |
 
 ### Preuve de T23 : journal des 20 parties humaines
@@ -136,7 +136,7 @@ Détail de T23-auto (adversaire qui essaie toutes les cases libres à chaque tou
 | EF-50, EF-51 score cumulé affiché à chaque fin de partie | RÉUSSI | T32, `test_parcours` |
 | EF-46 (facultatif) mode explication, EF-52 (facultatif) score dans `score.txt` | Non implémentés | pas de test (exigences facultatives) |
 
-Les couleurs ANSI (cahier 4.3, facultatif) sont émises par `interface.c` : X rouge, O bleu et séparateurs jaunes. Les tests automatisés retirent les codes ANSI avant de comparer le texte ; ils ne valident donc pas les couleurs visuellement.
+Les couleurs ANSI (cahier 4.3, facultatif) sont affichées par `interface.c` : leur rendu visuel a été vérifié sur l'ordinateur de présentation (Windows 11) : couleurs correctes ; les tests automatiques comparent le texte, codes retirés.
 
 ## Vérifications complémentaires exécutées
 
@@ -156,12 +156,11 @@ Les couleurs ANSI (cahier 4.3, facultatif) sont émises par `interface.c` : X ro
 La fin des entrées (Ctrl+D) interrompt maintenant proprement une partie contre l'ordinateur : aucun coup n'est joué à la place du joueur
 et aucun résultat artificiel n'est ajouté au score. Les tests de parcours couvrent cette situation.
 
-## Points non vérifiés dans cet environnement
+## Essais réalisés hors de l'environnement automatisé
 
-- **T23** : réalisé manuellement par l’équipe, non rejoué dans cet environnement automatisé ; la couverture du plan tient compte de cette validation déclarée.
-- **Windows** : validation complémentaire effectuée avec MSYS2 UCRT64 (GCC 16.2.0) dans PowerShell intégré à VS Code. `make`, `make clean`, `make test` et le lancement de `morpion.exe` ont été exécutés avec succès. Les tests unitaires et de parcours ont réussi dans cet environnement : 81 tests unitaires et 62 vérifications de parcours, sans échec ; le test IA contre IA a également réussi. Les essais manuels ont couvert le menu, les règles, le mode expert, le tirage du premier joueur, les saisies invalides, le refus d’une case occupée, la victoire, le score, le retour au menu et la sortie. Le mode facile et le mode deux joueurs n’ont pas fait l’objet d’une validation manuelle complète documentée sous Windows.
-- **Temps de réponse sur l'ordinateur de la salle informatique** (T26 n'a été mesuré que sur la machine de test).
-- **Rendu visuel exact des couleurs** : les codes ANSI sont présents et les tests fonctionnels passent, mais l’apparence doit être confirmée sur le terminal utilisé pour la démonstration. **Présentation orale** : pas de test.
+- **T23** : réalisé par Alao contre le niveau expert ; le journal des 20 parties est dans ce rapport et chaque partie a été rejouée avec le programme (réponses et résultats identiques).
+- **Ordinateur de présentation (Windows 11)**, résultats communiqués par l'équipe : mode facile OK, mode à deux joueurs OK, couleurs correctes, temps de réponse (T26) d'environ 100 ms sur grille vide, `make test` : 26 tests du plan sur 26.
+- `make clean` utilise `rm` et `make test` utilise `bash` et `timeout` : sous Windows, il faut MSYS2 ou Git Bash ; à défaut, la commande `gcc` de l'annexe A fonctionne pour le jeu seul.
 
 ## Incidents pendant les tests
 

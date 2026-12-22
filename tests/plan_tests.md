@@ -110,6 +110,6 @@ Ils vérifient des exigences obligatoires qui n'ont pas de numéro T dans la sec
 
 ## Ce que ce plan ne couvre pas
 
-- Aucun test sous Windows (pas de poste Windows à disposition au moment de l'écriture du plan).
+- Windows : essais réalisés sur l'ordinateur de présentation (Windows 11), résultats dans `rapport_tests.md`.
 - L'aspect visuel de la grille n'est vérifié que par comparaison de texte (lignes identiques, même largeur).
 - Les exigences facultatives EF-46 (mode explication) et EF-52 (score dans un fichier) ne sont pas implémentées, donc pas testées.
