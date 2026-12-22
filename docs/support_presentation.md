@@ -12,7 +12,7 @@ Les chiffres viennent des exécutions réelles décrites dans le rapport de test
 | 3 | 8 façons de gagner (`a_gagne`, `grille_pleine`, `etat_partie`) | Rayane | 3 – 4 min |
 | 4 | Minimax donne une note à chaque fin de partie | Joanes | 4 – 6 min |
 | 5 | L'arbre de décision (exemple 2.5, grilles X/O, notes 0 et −9) | Joanes | 4 – 6 min |
-| 6 | Minimax dans le code (549 945 positions, moins de 100 ms) | Alao | 6 – 8 min |
+| 6 | Minimax dans le code (549 945 positions, réponse en moins d'1 seconde) | Alao | 6 – 8 min |
 | 7 | Conclusion : les tests le prouvent, l'équipe et les rôles | Destil, Rosol, Moïse puis Alao | 8 – 10 min |
 
 Sur la diapositive 7, les quatre derniers intervenants parlent 30 secondes chacun : Destil de 8 min à 8 min 30, Rosol de 8 min 30 à 9 min, Moïse de 9 min à 9 min 30, Alao de 9 min 30 à 10 min.
@@ -27,8 +27,7 @@ Alao parle donc trois fois (diapositives 1, 6 et 7) ; Fawaz AMOUSSA, Rayane et J
 4. **Les notes.** `10 − profondeur` (l'ordinateur gagne), `0` (nul), `profondeur − 10` (l'humain gagne) ; l'ordinateur est MAX, l'humain est MIN.
 5. **L'arbre.** Il reste les cases 6 et 9 : si O joue en 6, X gagne en 9 (note −9) ; si O joue en 9, match nul (note 0) ; O choisit 0, donc la case 9.
    Ces valeurs (0, −9 et les 4 positions explorées) sont vérifiées par le test T25. L'arbre est dessiné en une seule image, pour qu'il s'affiche pareil dans tous les logiciels.
-6. **Le code.** `minimax()` est récursive avec un cas de base ; le compteur donne 549 945 positions pour le premier coup ; temps de réponse inférieur à 100 ms
-   (nos mesures de test : 25 à 51 ms, à reconfirmer sur l'ordinateur de présentation).
+6. **Le code.** `minimax()` est récursive avec un cas de base ; le compteur donne 549 945 positions pour le premier coup ; temps de réponse de moins d'1 seconde.
 7. **Conclusion.** Chiffres des tests : 153 vérifications automatiques réussies, 0 défaite de l'ordinateur sur 1 284 parties contre tous les adversaires possibles,
    10 parties IA contre IA toutes nulles, 0 plantage sur 200 entrées aléatoires, 0 avertissement de compilation.
    Les sept membres et leur rôle : Alao AMOUSSA (chef de projet, IA Minimax, `main.c`, Makefile), TOUMOUDAGOU Joanes (analyse de l'IA, arbre de décision, test IA contre IA),

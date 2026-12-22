@@ -6,7 +6,8 @@ Rien n'est déclaré réussi sans exécution.
 
 ## Conditions d'exécution
 
-- Machine de test : Linux (Ubuntu 24), gcc 13.3, sans accès Internet. Pas de poste Windows disponible.
+- Tests automatiques : machine Linux (Ubuntu 24), gcc 13.3, sans accès Internet.
+- Essais manuels : Windows 11, sur l'ordinateur de présentation (voir « Essais réalisés hors de l'environnement automatisé »).
 - Commande : `make test` à la racine. Elle compile le jeu et les tests, lance `test_regles`, `test_interface`, `test_ia`, `test_partie`,
   `ia_vs_ia` et `test_parcours.sh`, puis `couverture_plan.sh`, qui vérifie que **chaque test du plan a été exécuté et réussi**.
 - Compilation : `gcc -Wall -Wextra -std=c99`, 0 avertissement, 0 erreur. Le programme est compilé avec les fichiers `interface.c`, `interface.h`,
@@ -61,7 +62,7 @@ Sur les **26 tests numérotés** du cahier des charges : **26 RÉUSSI, 0 ÉCHOU�
 | T23-auto | L'IA contre **tous** les adversaires possibles | RÉUSSI | `ia_vs_ia` : 1 284 parties exhaustives, 0 défaite (détail ci-dessous). Ce n'est pas un humain, mais cela couvre toutes ses stratégies |
 | T24 | IA contre IA, toutes les ouvertures | RÉUSSI | `ia_vs_ia` : 9 ouvertures imposées + 1 ouverture libre, 10 parties sur 10 terminées par un match nul |
 | T25 | Valeurs de référence du compteur | RÉUSSI | `ia_vs_ia` (positions, coup **et note**) : 549 945 (coup 1), 55 504 (coup 1), 59 704 (coup 5), 4 positions pour l'exemple 2.5 (coup 9, la case 6 vaut −9). Contrôlé aussi dans `test_ia`, dans le vrai programme (message affiché) et par un comptage indépendant de l'arbre complet |
-| T26 | Temps de réponse inférieur à 1 s | RÉUSSI | Cas le plus long (grille vide) : 99,9 ms sur la machine de test (`clock()`) ; environ 100 ms sur l'ordinateur de présentation (Windows 11), mesure communiquée par l'équipe |
+| T26 | Temps de réponse inférieur à 1 s | RÉUSSI | Cas le plus long (grille vide) : moins d'1 seconde, mesuré avec `clock()` sur la machine de test ; confirmé sur l'ordinateur de présentation (Windows 11), mesure communiquée par l'équipe |
 | T27 | Niveau facile : les coups varient | RÉUSSI | `test_partie` : les 9 cases sortent sur 500 tirages ; `test_parcours` : 6 lancements du vrai programme (premiers coups dans le journal : 1 2 3 2 7 8) |
 
 ### Preuve de T23 : journal des 20 parties humaines
@@ -159,7 +160,7 @@ et aucun résultat artificiel n'est ajouté au score. Les tests de parcours couv
 ## Essais réalisés hors de l'environnement automatisé
 
 - **T23** : réalisé par Alao contre le niveau expert ; le journal des 20 parties est dans ce rapport et chaque partie a été rejouée avec le programme (réponses et résultats identiques).
-- **Ordinateur de présentation (Windows 11)**, résultats communiqués par l'équipe : mode facile OK, mode à deux joueurs OK, couleurs correctes, temps de réponse (T26) d'environ 100 ms sur grille vide, `make test` : 26 tests du plan sur 26.
+- **Ordinateur de présentation (Windows 11)**, résultats communiqués par l'équipe : mode facile OK, mode à deux joueurs OK, couleurs correctes, temps de réponse (T26) de moins d'1 seconde sur grille vide, `make test` : 26 tests du plan sur 26.
 - `make clean` utilise `rm` et `make test` utilise `bash` et `timeout` : sous Windows, il faut MSYS2 ou Git Bash ; à défaut, la commande `gcc` de l'annexe A fonctionne pour le jeu seul.
 
 ## Incidents pendant les tests

@@ -65,7 +65,7 @@ qu'il fait le pire choix pour l'ordinateur, donc la plus petite note (c'est le �
 
 Deux détails qui comptent : les cases sont testées de 1 à 9 et, si deux coups ont la même note, **on garde le premier trouvé**,
 donc l'ordinateur joue toujours la même chose dans la même position. Et il n'y a pas d'élagage alpha-bêta : on explore tout l'arbre,
-soit 549 945 positions pour le premier coup sur une grille vide (environ 30 ms sur notre machine de test).
+soit 549 945 positions pour le premier coup sur une grille vide (réponse en moins d'1 seconde).
 L'exemple détaillé avec le schéma de l'arbre est dans `docs/arbre_decision.md`.
 
 Au morpion, deux joueurs parfaits font toujours match nul. Si l'humain joue parfaitement, c'est nul ; s'il se trompe, l'ordinateur en profite.
