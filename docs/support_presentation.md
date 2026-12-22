@@ -27,14 +27,14 @@ Alao parle donc trois fois (diapositives 1, 6 et 7) ; Fawaz AMOUSSA, Rayane et J
 4. **Les notes.** `10 − profondeur` (l'ordinateur gagne), `0` (nul), `profondeur − 10` (l'humain gagne) ; l'ordinateur est MAX, l'humain est MIN.
 5. **L'arbre.** Il reste les cases 6 et 9 : si O joue en 6, X gagne en 9 (note −9) ; si O joue en 9, match nul (note 0) ; O choisit 0, donc la case 9.
    Ces valeurs (0, −9 et les 4 positions explorées) sont vérifiées par le test T25. L'arbre est dessiné en une seule image, pour qu'il s'affiche pareil dans tous les logiciels.
-6. **Le code.** `minimax()` est récursive avec un cas de base ; le compteur donne 549 945 positions pour le premier coup ; temps de réponse inférieur à 1 seconde
-   (mesures observées : environ 55 ms sous Linux et 143 ms sous Windows ; les temps dépendent de la machine).
-7. **Conclusion.** Chiffres des tests : 152 vérifications automatiques réussies, 0 défaite de l'ordinateur sur 1 284 parties contre tous les adversaires possibles,
+6. **Le code.** `minimax()` est récursive avec un cas de base ; le compteur donne 549 945 positions pour le premier coup ; temps de réponse inférieur à 100 ms
+   (nos mesures de test : 25 à 51 ms, à reconfirmer sur l'ordinateur de présentation).
+7. **Conclusion.** Chiffres des tests : 153 vérifications automatiques réussies, 0 défaite de l'ordinateur sur 1 284 parties contre tous les adversaires possibles,
    10 parties IA contre IA toutes nulles, 0 plantage sur 200 entrées aléatoires, 0 avertissement de compilation.
    Les sept membres et leur rôle : Alao AMOUSSA (chef de projet, IA Minimax, `main.c`, Makefile), TOUMOUDAGOU Joanes (analyse de l'IA, arbre de décision, test IA contre IA),
    Fawaz AMOUSSA (déroulé des parties, niveau facile), Destil AGUEDJO (interface du jeu), KLIKPEZO Rosol (menu, choix de jeu et score),
    SATCHIVI Moïse (tests, documentation, présentation), Rayane BADAROU (règles du jeu).
-   À dire par Moïse (non affiché sur la diapositive) : le test T23 (20 parties humaines) est déclaré réalisé par l’équipe et n’est pas un résultat de `make test`. Le jeu et la suite de tests ont également été compilés et exécutés sous Windows avec MSYS2 UCRT64 et PowerShell intégré à VS Code.
+   À dire par Moïse (non affiché sur la diapositive) : le test T23 (20 parties humaines) a été réalisé par Alao, le journal des 20 parties est dans le rapport de tests ; c'est un test manuel, pas un résultat de `make test`. Le jeu a aussi été testé sous Windows 11 sur l'ordinateur de présentation.
    À dire par Alao pour conclure (non affiché) : IA de recherche qui calcule et n'apprend pas ; aux échecs, élagage et évaluation en plus ; parcours INGE 1, INGE 2, écoles partenaires, puis Python.
    À dire par Destil : la saisie est lue comme du texte (`fgets`) ; une lettre, un nombre hors de 1 à 9, une case occupée ou 300 caractères sont refusés avec un message clair, et le programme redemande.
    À dire par Rosol : niveau facile = case libre au hasard (fonction `coup_aleatoire`, dans `partie.c`, pas dans `ia.c`) ; niveau expert = Minimax ; score cumulé, puis « rejouer » ou retour au menu.
