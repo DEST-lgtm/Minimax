@@ -1,0 +1,15 @@
+# Fichiers generes par la compilation
+*.o
+*.d
+morpion
+morpion.exe
+
+# Programmes de test compiles et fichiers temporaires des tests
+tests/ia_vs_ia
+tests/ia_vs_ia.exe
+tests/test_regles
+tests/test_interface
+tests/test_ia
+tests/test_partie
+tests/*.exe
+tests/*.tmp

@@ -2,6 +2,13 @@
 #include <string.h>
 #include "interface.h"
 
+/* Codes couleur ANSI pour afficher les symboles dans le terminal
+   (verifies sous Linux et sous Windows 11). */
+#define COULEUR_JAUNE "\x1b[33m"
+#define COULEUR_BLEU  "\x1b[34m"
+#define COULEUR_ROUGE "\x1b[31m"
+#define COULEUR_RESET "\x1b[0m"
+
 /*
  * Fonction : initialiser_grille
  * Role : initialise les neuf cases avec la valeur VIDE.
@@ -31,11 +38,11 @@ void initialiser_grille(char grille[TAILLE][TAILLE])
 static void afficher_case(char symbole, int numero)
 {
     if (symbole == VIDE)
-        printf("%d", numero);
+        printf(COULEUR_JAUNE "%d" COULEUR_RESET, numero);
     else if (symbole == JOUEUR_X)
-        printf(COULEUR_ROUGE "%c" COULEUR_RESET, symbole);
-    else if (symbole == JOUEUR_O)
         printf(COULEUR_BLEU "%c" COULEUR_RESET, symbole);
+    else if (symbole == JOUEUR_O)
+        printf(COULEUR_ROUGE "%c" COULEUR_RESET, symbole);
     else
         printf("%c", symbole);
 }
@@ -57,11 +64,11 @@ void afficher_grille(char grille[TAILLE][TAILLE])
             int numero = ligne * TAILLE + colonne + 1;
             afficher_case(grille[ligne][colonne], numero);
             if (colonne < TAILLE - 1)
-                printf(COULEUR_JAUNE " | " COULEUR_RESET);
+                printf(" | ");
         }
         printf("\n");
         if (ligne < TAILLE - 1)
-            printf(COULEUR_JAUNE "--+---+--" COULEUR_RESET "\n");
+            printf("--+---+--\n");
     }
 }
 

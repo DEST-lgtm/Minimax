@@ -64,12 +64,12 @@ static void jouer_coup_ordinateur(char grille[TAILLE][TAILLE], int niveau)
 
     if (niveau == 1) {
         coup = coup_aleatoire(grille);
-        printf(COULEUR_VERT "L'ordinateur joue en %d." COULEUR_RESET "\n", coup);
+        printf("L'ordinateur joue en %d.\n", coup);
     } else {
         reinitialiser_compteur();
         coup = meilleur_coup(grille, JOUEUR_O, JOUEUR_X);
-        printf(COULEUR_VERT "L'ordinateur joue en %d. Positions explorees : %ld"
-               COULEUR_RESET "\n", coup, positions_explorees());
+        printf("L'ordinateur joue en %d. Positions explorees : %ld\n",
+               coup, positions_explorees());
     }
 
     if (coup != 0)
