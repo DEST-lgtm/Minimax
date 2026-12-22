@@ -20,7 +20,7 @@ Alao parle donc trois fois (diapositives 1, 6 et 7) ; Fawaz AMOUSSA, Rayane et J
 
 ## Contenu de chaque diapositive
 
-1. **Morpion invincible.** Projet INGE 1 · INGE 2, 2026 – 2027, les sept membres de l'équipe. Fil rouge : « Essayez de battre la machine ».
+1. **Morpion invincible.** Projet INGE 2, 2026 – 2027, les sept membres de l'équipe. Fil rouge : « Essayez de battre la machine ».
 2. **Le défi.** Capture de la sortie réelle du programme (grille avec un X au centre, « L'ordinateur joue en 1. Positions explorees : 55504 »).
    Trois étapes : taper une case de 1 à 9, l'ordinateur répond, au mieux un match nul. Démonstration en direct avec deux ou trois lycéens.
 3. **8 façons de gagner.** Les 8 alignements dessinés (3 lignes, 3 colonnes, 2 diagonales) ; sans alignement et 9 cases remplies : match nul.
