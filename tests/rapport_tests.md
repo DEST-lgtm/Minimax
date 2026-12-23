@@ -160,7 +160,7 @@ et aucun résultat artificiel n'est ajouté au score. Les tests de parcours couv
 ## Essais réalisés hors de l'environnement automatisé
 
 - **T23** : réalisé par Alao contre le niveau expert ; le journal des 20 parties est dans ce rapport et chaque partie a été rejouée avec le programme (réponses et résultats identiques).
-- **Ordinateur de présentation (Windows 11)**, essais faits par Alao AMOUSSA le 08/12/2026 : mode facile OK, mode à deux joueurs OK, couleurs correctes, temps de réponse (T26) de moins d'1 seconde sur grille vide, `make test` : 26 tests du plan sur 26.
+- **Ordinateur de présentation (Windows 11)**, essais faits par Alao AMOUSSA le 22/12/2026 : mode facile OK, mode à deux joueurs OK, couleurs correctes, temps de réponse (T26) de moins d'1 seconde sur grille vide, `make test` : 26 tests du plan sur 26.
 - `make clean` utilise `rm` et `make test` utilise `bash` et `timeout` : sous Windows, il faut MSYS2 ou Git Bash ; à défaut, la commande `gcc` de l'annexe A fonctionne pour le jeu seul.
 
 ## Incidents pendant les tests
