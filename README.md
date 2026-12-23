@@ -1,7 +1,7 @@
 # Morpion Minimax en C
 
 Un jeu de morpion (grille 3x3) en C, qui se joue dans le terminal, avec un ordinateur qu'on ne peut pas battre : il utilise
-l'algorithme **Minimax**. C'est notre projet de INGE 1 et INGE 2, réalisé à sept en deux semaines. On l'a fait pour pouvoir le
+l'algorithme **Minimax**. C'est notre projet de INGE 2, réalisé à sept en deux semaines. On l'a fait pour pouvoir le
 présenter à des lycéens, avec un défi simple : « essayez de battre la machine, puis on vous explique pourquoi vous n'y arriverez pas ».
 
 ## Objectif
