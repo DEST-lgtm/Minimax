@@ -120,6 +120,8 @@ morpion/
 └── docs/
     ├── arbre_decision.md
     ├── documentation_modules.md
+    ├── support_presentation.md
+    ├── support_presentation.pdf
     └── support_presentation.pptx
 ```
 
@@ -147,9 +149,9 @@ dans `tests/rapport_tests.md`.
 Projet réalisé à sept, avec la répartition du cahier des charges :
 
 - Alao AMOUSSA : chef de projet, IA (Minimax), `morpion.h`, `main.c`, `Makefile`
-- TOUMOUDAGOU Joanes : analyse de l'IA, arbre de décision, test IA contre IA
+- Joanes TOUMOUDAGOU : analyse de l'IA, arbre de décision, test IA contre IA
 - Fawaz AMOUSSA : déroulé des parties, niveau facile
 - Destil AGUEDJO : interface du jeu
-- KLIKPEZO Rosol : menu, choix de jeu et score
-- SATCHIVI Moïse : tests, documentation, présentation
+- Rosol KLIKPEZO : menu, choix de jeu et score
+- Moïse SATCHIVI : tests, documentation, présentation
 - Rayane BADAROU : règles du jeu

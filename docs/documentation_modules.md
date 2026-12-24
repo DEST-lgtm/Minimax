@@ -38,7 +38,7 @@ Cinq lignes d'explication par module, d'après le code. Chaque auteur doit pouvo
 4. Le compteur `compteur_positions`, seule variable globale du projet (`static`), compte les appels à `minimax()`.
 5. `positions_explorees()` le lit et `reinitialiser_compteur()` le remet à zéro (549 945 positions sur grille vide).
 
-## menu.c / menu.h (KLIKPEZO Rosol)
+## menu.c / menu.h (Rosol KLIKPEZO)
 1. `afficher_menu()` affiche les quatre options et renvoie un choix valide de 1 à 4 ; le menu est réaffiché après chaque erreur.
 2. `choisir_niveau()` renvoie 1 (facile) ou 2 (expert) ; `choisir_premier_joueur()` renvoie 1 (humain) ou 2 (ordinateur), le « hasard » étant tiré avec `rand()`.
 3. `proposer_rejouer()` demande après chaque partie de rejouer ou de revenir au menu (EF-03).
